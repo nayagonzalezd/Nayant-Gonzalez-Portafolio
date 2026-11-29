@@ -641,16 +641,6 @@
     });
   }
 
-  // Copiar correo
-  $('#copy-mail').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(CONFIG.email);
-      toast('Correo copiado');
-    } catch {
-      toast('Cópialo manualmente: ' + CONFIG.email);
-    }
-  });
-
   /* ========== 6. MODALES ========== */
 
   // Un solo componente para los tres modales: abrir/cerrar, overlay, Escape,
@@ -828,3 +818,15 @@
     book.addEventListener('click', () => openProject(+book.dataset.project));
   });
 })();
+
+function copyEmail() {
+    const email = "nayis2306@gmail.com";
+
+    navigator.clipboard.writeText(email)
+        .then(() => {
+            showToast("Correo copiado");
+        })
+        .catch(() => {
+            showToast("No se pudo copiar el correo");
+        });
+}

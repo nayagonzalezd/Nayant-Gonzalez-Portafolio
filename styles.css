@@ -131,7 +131,7 @@ main:focus { outline: none; }
   --ar: .8189; /* proporción ancho/alto de la imagen; script.js la ajusta sola */
   --w: max(88vw, calc(150svh * var(--ar)));
   position: absolute;
-  right: -8vw;
+  right: 0;
   top: 0;
   width: var(--w);
   aspect-ratio: var(--ar);
@@ -1132,10 +1132,10 @@ html.entered [data-hero] { opacity: 1; transform: none; }
 .limbo-glow {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: calc(50% - 100px);
   width: min(600px, 100vw);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% - 80px), -50%);
   background: radial-gradient(circle, rgba(145, 105, 255, .12), rgba(100, 70, 180, .05) 35%, transparent 70%);
   filter: blur(50px);
   pointer-events: none;
@@ -1751,4 +1751,188 @@ html.entered [data-hero] { opacity: 1; transform: none; }
 .level img:not(.city-fold img) {
   opacity: 0.48;
   filter: none;
+}
+
+/* ================================
+   SOCIAL CONTACT ICONS
+================================ */
+
+.contact-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    width: 100%;
+    margin-top: 45px;
+    margin-bottom: 55px;
+
+    position: relative;
+}
+
+/* ICONOS */
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* TAMAÑO SVG */
+
+.social-icon svg {
+    width: 27px;
+    height: 27px;
+
+    display: block;
+
+    transition: transform 0.35s ease;
+}
+
+/* EFECTO GENERAL */
+
+.social-icon:hover {
+    transform: translateY(-6px) scale(1.08);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.social-icon:hover svg {
+    transform: scale(1.08);
+}
+
+/* GITHUB */
+
+.social-icon.github:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
+}
+
+/* LINKEDIN */
+
+.social-icon.linkedin:hover {
+    color: #0A66C2;
+    border-color: rgba(10, 102, 194, 0.55);
+    box-shadow: 0 0 22px rgba(10, 102, 194, 0.18);
+}
+
+/* WHATSAPP */
+
+.social-icon.whatsapp:hover {
+    color: #25D366;
+    border-color: rgba(37, 211, 102, 0.5);
+    box-shadow: 0 0 22px rgba(37, 211, 102, 0.18);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+    .contact-social {
+        gap: 25px;
+        margin-top: 40px;
+        margin-bottom: 50px;
+    }
+
+    .social-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .social-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+/* ICONO CV Y EMAIL */
+
+.cv-icon,
+.email-icon {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Mantener consistencia en todos los iconos */
+
+.social-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.social-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+/* Efecto CV */
+
+.cv-icon:hover {
+    color: #c9a7ff;
+    border-color: rgba(201, 167, 255, 0.6);
+    box-shadow: 0 0 22px rgba(201, 167, 255, 0.18);
+}
+
+/* Efecto EMAIL */
+
+.email-icon:hover {
+    color: #e5c6ff;
+    border-color: rgba(229, 198, 255, 0.6);
+    box-shadow: 0 0 22px rgba(229, 198, 255, 0.15);
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+    .social-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .social-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .contact-social {
+        gap: 18px;
+    }
+}
+
+.dream img {
+    transform: translateX(-150px) !important;
+}
+
+.link-origen {
+    color: inherit;
+    font-style: italic;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .3s ease, text-shadow .3s ease;
+}
+
+.link-origen:hover {
+    color: var(--lilac);
+    text-shadow: 0 0 12px rgba(183, 148, 246, .35);
 }
