@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Naya Gonzalez · Full Stack Java Developer</title>
+
+    <meta name="description" content="Inspirado en Inception, un viaje a través de las ideas. Porque un gran proyecto comienza con una idea.">
+    <meta name="theme-color" content="#05030a">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:title" content="Naya Gonzalez · Full Stack Java Developer">
+    <meta property="og:description" content="Toda gran idea comienza con una idea. Un viaje entre ideas, perspectivas y código, donde la imaginación se transforma en experiencias digitales.">
+    <meta property="og:type" content="website">
+   
+
+    <link rel="icon" type="image/png" href="images/trompo.png">
+
+    <!-- "js" activa las animaciones; "is-locked" bloquea el scroll mientras está la intro.
+         Sin JavaScript la página se ve completa y sin intro (ver <noscript>). -->
+    <script>document.documentElement.classList.add('js', 'is-locked');</script>
+    <noscript><style>.loader{display:none!important}html{overflow:auto!important}</style></noscript>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- ===== INTRO · EL TOTEM ===== -->
+<div class="loader" id="loader" role="dialog" aria-modal="true" aria-labelledby="loader-title">
+    <div class="totem" aria-hidden="true">
+        <img src="images/trompo.png" alt="" class="totem-image">
+    </div>
+
+    <h2 id="loader-title">Todo proyecto inicia con una idea.</h2>
+
+    <button class="btn btn-primary magnetic" id="enter" type="button">
+        <span>Comenzar</span>
+    </button>
+</div>
+
+<!-- ===== ESCENARIO VISUAL (fondo continuo) ===== -->
+<div class="stage" aria-hidden="true">
+    <div class="rig" id="rig">
+        <div class="dream" id="dream">
+            <img
+                src=""
+                srcset="images/dream-sm.webp 720w, images/dream.webp 1135w"
+                sizes="(max-width: 760px) 150vw, 90vw"
+                width="1135"
+                height="1386"
+                alt=""
+                decoding="async"
+                fetchpriority="high">
+        </div>
+    </div>
+
+    <div class="fog f1"></div>
+    <div class="fog f2"></div>
+    <div class="veil"></div>
+    <div class="veilx"></div>
+</div>
+
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="header">
+    <a href="#city" class="logo" id="logo-home">
+        <img src="images/trompo.png" alt="" class="logo-totem" width="28" height="28">
+        <span>Naya Gonzalez</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Principal">
+        <a href="#hotel" data-level="1">Sobre mí</a>
+        <a href="#tools" data-level="2">Herramientas</a>
+        <a href="#fortress" data-level="3">Proyectos</a>
+        <a href="#limbo" data-level="4">Contáctame</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Abrir menú de niveles" aria-expanded="false" aria-controls="menu">
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<!-- ===== MENÚ MÓVIL ===== -->
+<div class="menu" id="menu" hidden>
+    <nav aria-label="Niveles">
+        <a href="#city" data-level="0"><small>01</small> La Idea</a>
+        <a href="#hotel" data-level="1"><small>02</small> La Arquitecta</a>
+        <a href="#tools" data-level="2"><small>03</small> Herramientas</a>
+        <a href="#fortress" data-level="3"><small>04</small> Proyectos</a>
+        <a href="#limbo" data-level="4"><small>05</small> El Origen</a>
+    </nav>
+</div>
+
+<!-- ===== ASCENSOR DE NIVELES (escritorio) ===== -->
+<nav class="elevator" id="elevator" aria-label="Niveles">
+    <span class="elevator-line" aria-hidden="true"><i></i></span>
+
+    <a href="#city" data-level="0" aria-current="true">
+        <span class="lbl">La idea</span>
+        <span class="dot"><b>01</b></span>
+    </a>
+    <a href="#hotel" data-level="1">
+        <span class="lbl">La Arquitecta</span>
+        <span class="dot"><b>02</b></span>
+    </a>
+    <a href="#tools" data-level="2">
+        <span class="lbl">Herramientas</span>
+        <span class="dot"><b>03</b></span>
+    </a>
+    <a href="#fortress" data-level="3">
+        <span class="lbl">Proyectos</span>
+        <span class="dot"><b>04</b></span>
+    </a>
+    <a href="#limbo" data-level="4">
+        <span class="lbl">El Origen</span>
+        <span class="dot"><b>05</b></span>
+    </a>
+</nav>
+
+<div class="hud" aria-hidden="true"><b id="hud-depth">0%</b></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+
+    <!-- ===== NIVEL 01 · LA IDEA ===== -->
+    <section class="level city" id="city" aria-labelledby="h-city">
+        <span class="level-num" aria-hidden="true">01</span>
+
+        <div class="level-inner hero">
+            <h1 id="h-city">
+                <span class="split" data-hero style="--d:.1s">Naya</span>
+                <span class="split alt" data-hero style="--d:.25s">Gonzalez</span>
+            </h1>
+
+            <p class="role" data-hero style="--d:.55s">Full Stack Java Developer</p>
+
+            <p class="intro" data-hero style="--d:.7s">Convierto ideas en experiencias digitales.</p>
+
+            <div class="actions" data-hero style="--d:1s">
+                <a href="#fortress" class="btn btn-primary magnetic" data-level="3"><span>Ver Proyectos</span></a>
+                <a href="#limbo" class="btn magnetic" data-level="4"><span>Hablemos</span></a>
+            </div>
+
+            <button class="inspiration-trigger" id="inspiration-trigger" type="button"
+                    aria-haspopup="dialog" aria-controls="inspiration-modal"
+                    data-hero style="--d:1.15s">
+                <span>La historia detrás del proyecto</span>
+            </button>
+        </div>
+
+        <a href="#hotel" class="scroll-cue" data-hero style="--d:1.3s" data-level="1"
+           aria-label="Descender al siguiente nivel">
+            <i class="scroll-line"></i>
+        </a>
+    </section>
+
+    <!-- ===== NIVEL 02 · LA ARQUITECTA ===== -->
+    <section class="level hotel" id="hotel" aria-labelledby="h-hotel">
+        <span class="level-num" aria-hidden="true">02</span>
+
+        <div class="level-inner">
+            <h2 id="h-hotel" class="reveal" style="--d:.08s">Sobre <em>mí</em></h2>
+
+            <p class="section-desc reveal" style="--d:.16s">
+                Mi recorrido comenzó en el marketing digital, donde aprendí a entender las audiencias, analizar comportamientos y construir conexiones a través de experiencias digitales. Con el tiempo, mi interés evolucionó hacia la experiencia de usuario: cómo se diseñan las interacciones, cómo se resuelven necesidades y cómo la tecnología puede hacer que cada experiencia sea más intuitiva y significativa.
+            </p>
+
+            <p class="section-desc reveal" style="--d:.2s">
+                Hoy, desde el desarrollo Full Stack, exploro esa conexión entre diseño, funcionalidad y tecnología, transformando ideas en soluciones digitales donde cada detalle tiene un propósito.
+            </p>
+
+            <ul class="traits reveal" style="--d:.24s">
+                <li>
+                    <h3>Creatividad</h3>
+                    <p>Transformar ideas en experiencias digitales.</p>
+                </li>
+                <li>
+                    <h3>Resolución</h3>
+                    <p>Analizar problemas y construir soluciones.</p>
+                </li>
+                <li>
+                    <h3>Aprendizaje</h3>
+                    <p>Explorar, experimentar y evolucionar.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== NIVEL 03 · HERRAMIENTAS ===== -->
+    <section class="level tools" id="tools" aria-labelledby="h-tools">
+        <span class="level-num" aria-hidden="true">03</span>
+
+        <div class="level-inner">
+            <h2 id="h-tools" class="reveal" style="--d:.12s">Mis <em>herramientas</em></h2>
+
+            <p class="section-desc reveal" style="--d:.3s">
+                Cada experiencia, cada aprendizaje y cada herramienta forman parte
+                de las habilidades que he construido para transformar ideas en grandes proyectos.
+            </p>
+
+            <!-- Tarjetas que giran -->
+            <div class="skills-cards reveal" role="group" aria-label="Habilidades por categoría" style="--d:.36s">
+
+                <button class="skill-card" type="button" aria-pressed="false">
+                    <span class="skill-card-inner">
+                        <span class="skill-card-front">
+                            <strong>Frontend</strong>
+                            <span class="skill-card-description">La interfaz de cada idea</span>
+                            <span class="flip-hint" aria-hidden="true">Toca para girar</span>
+                        </span>
+                        <span class="skill-card-back">
+                            <strong>Frontend</strong>
+                            <span class="skill-icons">
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-html"><i class="fab fa-html5" aria-hidden="true"></i></span>
+                                    <small>HTML5</small>
+                                </span>
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-css"><i class="fab fa-css3-alt" aria-hidden="true"></i></span>
+                                    <small>CSS3</small>
+                                </span>
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-js"><i class="fab fa-js" aria-hidden="true"></i></span>
+                                    <small>JavaScript</small>
+                                </span>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="skill-card" type="button" aria-pressed="false">
+                    <span class="skill-card-inner">
+                        <span class="skill-card-front">
+                            <strong>Backend</strong>
+                            <span class="skill-card-description">El motor detrás de cada idea</span>
+                            <span class="flip-hint" aria-hidden="true">Toca para girar</span>
+                        </span>
+                        <span class="skill-card-back">
+                            <strong>Backend</strong>
+                            <span class="skill-icons">
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-java"><i class="fab fa-java" aria-hidden="true"></i></span>
+                                    <small>Java</small>
+                                </span>
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-spring"><i class="fas fa-leaf" aria-hidden="true"></i></span>
+                                    <small>Spring Boot</small>
+                                </span>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="skill-card" type="button" aria-pressed="false">
+                    <span class="skill-card-inner">
+                        <span class="skill-card-front">
+                            <strong>Data</strong>
+                            <span class="skill-card-description">La memoria de cada idea</span>
+                            <span class="flip-hint" aria-hidden="true">Toca para girar</span>
+                        </span>
+                        <span class="skill-card-back">
+                            <strong>Bases de datos</strong>
+                            <span class="skill-icons">
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-mysql"><i class="fas fa-database" aria-hidden="true"></i></span>
+                                    <small>MySQL</small>
+                                </span>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="skill-card" type="button" aria-pressed="false">
+                    <span class="skill-card-inner">
+                        <span class="skill-card-front">
+                            <strong>Tools</strong>
+                            <span class="skill-card-description">Herramientas de colaboración</span>
+                            <span class="flip-hint" aria-hidden="true">Toca para girar</span>
+                        </span>
+                        <span class="skill-card-back">
+                            <strong>Herramientas</strong>
+                            <span class="skill-icons">
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-git"><i class="fab fa-git-alt" aria-hidden="true"></i></span>
+                                    <small>Git</small>
+                                </span>
+                                <span class="tech-badge">
+                                    <span class="tech-emblem tc-github"><i class="fab fa-github" aria-hidden="true"></i></span>
+                                    <small>GitHub</small>
+                                </span>
+                            </span>
+                        </span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Línea de tiempo de formación. Los textos de cada punto se rellenan desde script.js (STUDIES). -->
+            <div class="formation-timeline reveal" style="--d:.45s">
+                <div class="journey-timeline">
+
+                    <button class="journey-point point-top" type="button" data-study="0">
+                        <span class="journey-year">2010</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                    <button class="journey-point point-bottom" type="button" data-study="1">
+                        <span class="journey-year">2018</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                    <button class="journey-point point-top" type="button" data-study="2">
+                        <span class="journey-year">2023</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                    <button class="journey-point point-bottom" type="button" data-study="3">
+                        <span class="journey-level">Septiembre</span>
+                        <span class="journey-year">2026</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                    <button class="journey-point point-top" type="button" data-study="4">
+                        <span class="journey-level">Octubre</span>
+                        <span class="journey-year">2026</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                    <button class="journey-point point-bottom" type="button" data-study="5">
+                        <span class="journey-level">Diciembre</span>
+                        <span class="journey-year">2026</span>
+                        <span class="journey-connector"></span>
+                        <span class="journey-dot"><span class="journey-dot-glow"></span></span>
+                        <span class="journey-label"></span>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NIVEL 04 · PROYECTOS ===== -->
+    <section class="level fortress" id="fortress" aria-labelledby="h-fortress">
+        <span class="level-num" aria-hidden="true">04</span>
+
+        <div class="level-inner">
+            <h2 id="h-fortress" class="reveal" style="--d:.08s">Mis <em>Proyectos</em></h2>
+
+            <p class="section-desc reveal" style="--d:.16s">
+                Ideas convertidas en experiencias, desafíos transformados
+                en soluciones y aprendizaje llevado a código.
+            </p>
+
+            <!-- Cada "libro" abre su ficha. El contenido de la ficha vive en script.js (PROJECTS). -->
+            <div class="project-books reveal" style="--d:.2s">
+                <button class="project-book book-lumina" data-project="0" type="button" aria-label="Explorar proyecto Lumina">
+                    <span class="book-number">01</span>
+                    <span class="book-title">LUMINA</span>
+                    <span class="book-subtitle">FULL STACK</span>
+                </button>
+
+                <button class="project-book book-trendy" data-project="1" type="button" aria-label="Explorar proyecto Trendy Shop">
+                    <span class="book-number">02</span>
+                    <span class="book-title">TRENDY SHOP</span>
+                    <span class="book-subtitle">E-COMMERCE</span>
+                </button>
+
+                <button class="project-book book-logra" data-project="2" type="button" aria-label="Explorar proyecto Logra">
+                    <span class="book-number">03</span>
+                    <span class="book-title">LOGRA</span>
+                    <span class="book-subtitle">PRODUCTIVITY</span>
+                </button>
+
+                <button class="project-book book-pokedex" data-project="3" type="button" aria-label="Explorar proyecto Pokédex">
+                    <span class="book-number">04</span>
+                    <span class="book-title">POKÉDEX</span>
+                    <span class="book-subtitle">API EXPERIENCE</span>
+                </button>
+
+                <button class="project-book book-database" data-project="4" type="button" aria-label="Explorar proyecto Inyección de Dependencias">
+                    <span class="book-number">05</span>
+                    <span class="book-title">DEPENDENCIAS</span>
+                    <span class="book-subtitle">JAVA</span>
+                </button>
+
+                <button class="project-book book-portfolio" data-project="5" type="button" aria-label="Explorar proyecto Agenda Telefónica">
+                    <span class="book-number">06</span>
+                    <span class="book-title">AGENDA TELEFÓNICA</span>
+                    <span class="book-subtitle">JAVA SWING</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NIVEL 05 · EL ORIGEN (LIMBO) ===== -->
+    <section class="level limbo" id="limbo" aria-labelledby="h-limbo">
+        <div class="limbo-glow" aria-hidden="true"></div>
+
+        <div class="level-inner limbo-content">
+            <h2 id="h-limbo" class="reveal" style="--d:.08s">Creemos algo <em>extraordinario.</em></h2>
+
+            <p class="section-desc reveal" style="--d:.16s">
+                Las mejores ideas nacen de una conversación.
+                Estoy lista para nuevos retos, aprender, crear
+                y construir experiencias que dejen huella.
+            </p>
+
+            <div class="contact reveal" style="--d:.24s">
+                <a class="btn btn-primary btn-big magnetic" id="mail-link" href="mailto:nayis2306@gmail.com">
+                    <span>Hablemos</span>
+                </a>
+                <a class="btn btn-big magnetic" href="https://github.com/nayagonzalezd" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                </a>
+                <a class="btn btn-big magnetic" href="https://www.linkedin.com/in/nayagonzalezd/" target="_blank" rel="noopener noreferrer">
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+
+            <a class="cv-download reveal" href="docs/CV_Nayant_Gonzalez.pdf" download style="--d:.3s">
+                <span class="cv-text">
+                    <strong>¿Quieres conocer más sobre mí?</strong>
+                    <small>Descarga mi CV</small>
+                </span>
+            </a>
+
+            <p class="mail reveal" style="--d:.36s">
+                <span id="mail-text">nayis2306@gmail.com</span>
+                <button type="button" class="copy" id="copy-mail">Copiar</button>
+            </p>
+
+            <p class="final reveal" style="--d:.42s">
+                Todo proyecto comienza con una gran idea. Empecemos por el Origen...
+            </p>
+
+            <button class="surface reveal" id="surface" type="button" style="--d:.48s">
+                Volver a la superficie
+            </button>
+        </div>
+
+        <footer class="limbo-footer">
+            <span>© 2026 Naya Gonzalez</span>
+            <span class="footer-divider" aria-hidden="true">♥</span>
+            <span>Diseñado y desarrollado con intención.</span>
+        </footer>
+    </section>
+
+</main>
+
+<!-- =====================================================
+     MODALES — van aquí, al final del body, para que ningún
+     contenedor con transform rompa su posición fija.
+     Los tres comparten el mismo componente (.modal) y la misma
+     lógica en script.js (createModal).
+====================================================== -->
+
+<!-- Historia del proyecto -->
+<div class="modal modal--inspiration" id="inspiration-modal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inspiration-title">
+        <button class="modal-close" type="button" data-close aria-label="Cerrar ventana">&times;</button>
+
+        <span class="modal-tag">La idea detrás del concepto</span>
+
+        <h2 id="inspiration-title" class="modal-title">Inspirada en <em>El Origen.</em></h2>
+
+        <p>Este portafolio nace inspirado en <em>El Origen</em>, una película que explora los límites entre los sueños, la realidad, el tiempo y la imaginación.</p>
+
+        <p>Sus diferentes niveles se convirtieron en una metáfora de mi mente: un espacio donde las ideas toman forma, la creatividad se transforma y cada pensamiento puede convertirse en algo extraordinario.</p>
+
+        <p>Así nace este recorrido. Cada nivel representa una parte de mí, de mi historia, mis habilidades y todo aquello que soy capaz de crear.</p>
+
+        <div class="inspiration-movie">
+            <strong>El Origen</strong>
+            <span>Christopher Nolan · 2010</span>
+        </div>
+
+        <div class="inspiration-video">
+            <video id="inspiration-video" controls playsinline preload="metadata">
+                <source src="videos/Time.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+
+        <div class="inspiration-music">
+            <strong>El soundtrack de mi inspiración</strong>
+            <span>Time — Hans Zimmer</span>
+        </div>
+
+        <p class="inspiration-quote">Todo proyecto inicia con una gran idea.</p>
+    </div>
+</div>
+
+<!-- Formación (carnet) -->
+<div class="modal modal--study" id="studyModal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
+        <button class="modal-close" type="button" data-close aria-label="Cerrar carnet">&times;</button>
+
+        <p class="study-date" id="studyModalDate"></p>
+
+        <div class="study-main">
+            <div class="study-avatar">
+                <i class="orbit orbit-1" aria-hidden="true"></i>
+                <i class="orbit orbit-2" aria-hidden="true"></i>
+                <div class="study-logo">
+                    <img id="studyModalImage" alt="" hidden>
+                </div>
+            </div>
+
+            <div class="study-info">
+                <h3 id="studyModalTitle"></h3>
+                <p class="study-institution" id="studyModalInstitution"></p>
+            </div>
+        </div>
+
+        <hr class="study-divider">
+
+        <span class="modal-label">Sobre esta formación</span>
+        <p class="study-description" id="studyModalDescription"></p>
+    </article>
+</div>
+
+<!-- Proyecto -->
+<div class="modal modal--project" id="projectModal" aria-hidden="true">
+    <div class="modal-overlay" data-close></div>
+
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+        <button class="modal-close" type="button" data-close aria-label="Cerrar proyecto">&times;</button>
+
+        <header class="project-top">
+            <span id="projectModalNumber"></span>
+            <span id="projectModalCategory"></span>
+        </header>
+
+        <div class="project-body">
+            <div class="project-visual">
+                <i class="orbit orbit-1" aria-hidden="true"></i>
+                <i class="orbit orbit-2" aria-hidden="true"></i>
+                <span class="project-symbol" id="projectModalSymbol" aria-hidden="true">✦</span>
+                <img id="projectModalImage" class="project-image" alt="" hidden>
+            </div>
+
+            <div class="project-info">
+                <h3 id="projectModalTitle">Proyecto</h3>
+                <p id="projectModalDescription"></p>
+
+                <div class="project-block">
+                    <span class="modal-label">Desafío</span>
+                    <p id="projectModalChallenge"></p>
+                </div>
+
+                <div class="project-block">
+                    <span class="modal-label">Tecnologías</span>
+                    <ul class="project-tech" id="projectModalTech"></ul>
+                </div>
+
+                <div class="project-actions">
+                    <a id="projectGithub" class="project-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a id="projectDemo" class="project-link" href="#" target="_blank" rel="noopener noreferrer">Demo</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="project-foot">
+            <span>Nivel 04 · Proyectos</span>
+            <span id="projectModalCount"></span>
+        </footer>
+    </article>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
