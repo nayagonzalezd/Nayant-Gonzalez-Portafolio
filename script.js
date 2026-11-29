@@ -177,11 +177,11 @@
     section.prepend(panel);
     return { section, panel, img };
   });
+  const mobileMQ = matchMedia('(max-width: 600px)');
   let foldFramePending = false;
   function updateCityFold() {
     const vh = window.innerHeight || document.documentElement.clientHeight;
-    const mobile = window.matchMedia('(max-width: 600px)').matches;
-    const h = mobile ? 1.1 : 1.4;
+    const h = mobileMQ.matches ? 1.1 : 1.4;
     foldPanels.forEach(({section, panel, img}) => {
       const rect = section.getBoundingClientRect();
       const d = vh - rect.top;
@@ -572,7 +572,6 @@
     // Progreso general
     const p = clamp(y / docMax, 0, 1);
     bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    elev.style.setProperty('--p', clamp(pos / (levels.length - 1), 0, 1).toFixed(4));
 
     const percent = Math.round(p * 100);
     if (percent !== lastPercent) {
@@ -640,6 +639,16 @@
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
+
+  // Copiar el correo (botón del nivel 05)
+  $('.email-icon').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(CONFIG.email);
+      toast('Correo copiado');
+    } catch {
+      toast('No se pudo copiar el correo');
+    }
+  });
 
   /* ========== 6. MODALES ========== */
 
@@ -818,15 +827,3 @@
     book.addEventListener('click', () => openProject(+book.dataset.project));
   });
 })();
-
-function copyEmail() {
-    const email = "nayis2306@gmail.com";
-
-    navigator.clipboard.writeText(email)
-        .then(() => {
-            showToast("Correo copiado");
-        })
-        .catch(() => {
-            showToast("No se pudo copiar el correo");
-        });
-}

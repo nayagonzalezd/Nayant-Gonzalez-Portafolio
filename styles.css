@@ -9,12 +9,14 @@
     6. Niveles        13. Modales
     7. Botones        14. Responsive
                       15. Movimiento reducido
+                      16. City Fold
+                      17. Iconos de contacto
    ========================================================= */
 
 /* ---------- 1. TOKENS ---------- */
 
 :root {
-  --ink: #05030a;
+  --ink: #000000;
   --violet: #7c4fd6;
   --lav: #b79cf0;
   --lilac: #e0cbff;
@@ -42,6 +44,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: var(--ink); /* lienzo negro sólido: sin esto asoma el gris por defecto del navegador */
   overflow-x: hidden;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
@@ -57,6 +60,7 @@ html.is-locked { overflow: hidden; }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: transparent;
   color: var(--text);
   font: 300 1rem/1.7 var(--sans);
@@ -135,6 +139,7 @@ main:focus { outline: none; }
   top: 0;
   width: var(--w);
   aspect-ratio: var(--ar);
+  opacity: .14;
   will-change: transform;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20%);
   mask-image: linear-gradient(90deg, transparent 0, #000 20%);
@@ -145,57 +150,13 @@ main:focus { outline: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: translateX(-150px);
+  /* el borde derecho se difumina: sin esto la imagen terminaba en un corte vertical visible que seguía al mouse */
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 85%, transparent 100%);
   user-select: none;
   -webkit-user-drag: none;
 }
-
-.fog {
-  position: absolute;
-  inset: -25%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-.fog.f1 {
-  background:
-    radial-gradient(38% 28% at 18% 72%, rgba(124, 79, 214, .20), transparent 70%),
-    radial-gradient(30% 24% at 82% 28%, rgba(183, 156, 240, .12), transparent 70%);
-  animation: drift 46s ease-in-out infinite alternate;
-}
-.fog.f2 {
-  background:
-    radial-gradient(34% 26% at 70% 80%, rgba(90, 50, 170, .18), transparent 70%),
-    radial-gradient(28% 22% at 25% 20%, rgba(224, 203, 255, .08), transparent 70%);
-  animation: drift 62s ease-in-out infinite alternate-reverse;
-}
-
-.stage .fog {
-  display: none !important;
-}
-
-@keyframes drift {
-  from { transform: translate3d(-3%, 2%, 0) scale(1); }
-  to   { transform: translate3d(3%, -3%, 0) scale(1.08); }
-}
-
-.veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: transparent;
-}
-
-.veilx {
-  position: absolute;
-  inset: 0;
-  background: transparent;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1s var(--ease);
-}
-
-html[data-level="1"] .veilx { opacity: 0; }
-html[data-level="2"] .veilx { opacity: 0; }
-html[data-level="3"] .veilx { opacity: 0; }
 
 .dust {
   position: fixed;
@@ -411,22 +372,6 @@ html.entered .loader {
   gap: 1.4rem;
 }
 
-.elevator-line {
-  position: absolute;
-  right: 15px;
-  top: 15px;
-  bottom: 15px;
-  width: 1px;
-  background: rgba(224, 203, 255, .18);
-}
-.elevator-line i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--lilac), var(--violet));
-  transform: scaleY(var(--p, 0));
-  transform-origin: top;
-}
-
 .elevator a { position: relative; display: flex; align-items: center; gap: .9rem; }
 
 .elevator .lbl {
@@ -634,8 +579,6 @@ h2 .tint {
   border-color: rgba(224, 203, 255, .7);
 }
 .btn-primary:hover { background: linear-gradient(120deg, #8b5cf6, #b79cf0); }
-
-.btn-big { padding: 1.25rem 2.2rem; }
 
 /* ---------- 8. NIVEL 01 · LA IDEA ---------- */
 
@@ -1159,48 +1102,6 @@ html.entered [data-hero] { opacity: 1; transform: none; }
 }
 .limbo .section-desc { margin: 1.6rem auto 2.4rem; max-width: 36rem; opacity: .8; }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .9rem;
-  margin-bottom: 2rem;
-}
-.contact .btn { min-width: 150px; }
-
-.cv-download {
-  display: flex;
-  align-items: center;
-  width: min(100%, 360px);
-  padding: 1.1rem 1.4rem;
-  border: 1px solid rgba(175, 145, 255, .18);
-  border-radius: 14px;
-  background: rgba(18, 15, 30, .55);
-  backdrop-filter: blur(12px);
-  transition: background .3s, border-color .3s, transform .3s;
-}
-.cv-download:hover {
-  background: rgba(145, 105, 255, .1);
-  border-color: rgba(175, 145, 255, .45);
-  transform: translateY(-3px);
-}
-.cv-text { display: flex; flex-direction: column; gap: .3rem; text-align: left; }
-.cv-text strong { font-size: .85rem; font-weight: 500; }
-.cv-text small  { font-size: .75rem; opacity: .6; }
-
-.mail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .8rem;
-  margin-top: 1.6rem;
-  font-size: .85rem;
-}
-.mail #mail-text { opacity: .75; }
-
-.copy,
 .surface {
   min-height: 44px;
   border: 1px solid rgba(190, 160, 255, .25);
@@ -1210,10 +1111,8 @@ html.entered [data-hero] { opacity: 1; transform: none; }
   letter-spacing: 1px;
   transition: background .3s, border-color .3s, color .3s, transform .3s;
 }
-.copy    { padding: .6rem 1.2rem; border-radius: 8px;  font-size: .75rem; }
 .surface { padding: .9rem 1.6rem; border-radius: 10px; font-size: .78rem; margin-top: 1.4rem; }
 
-.copy:hover,
 .surface:hover {
   background: rgba(145, 105, 255, .15);
   border-color: rgba(190, 160, 255, .55);
@@ -1546,13 +1445,6 @@ html.entered [data-hero] { opacity: 1; transform: none; }
   .header-nav, .elevator, .hud { display: none; }
   .menu-toggle { display: block; }
 
-  /* La imagen queda detrás del texto: oscurecemos para que se lea bien */
-  .veil {
-  background: transparent !important;
-}
-  html[data-level="1"] .veilx,
-  html[data-level="2"] .veilx { opacity: .3; }
-
   .level { padding: 6rem 1.25rem 4rem; }
   .level-inner { margin: 0 auto; }
   .level-num { right: 1rem; opacity: .55; font-size: clamp(7rem, 30vw, 13rem); }
@@ -1634,9 +1526,6 @@ html.entered [data-hero] { opacity: 1; transform: none; }
   .tech-emblem { width: 48px; height: 48px; }
   .tech-emblem i { font-size: 24px; }
   .skill-icons { gap: .6rem; }
-
-  .contact { flex-direction: column; width: 100%; }
-  .contact .btn { width: 100%; max-width: 300px; }
 }
 
 @media (max-width: 600px) {
@@ -1674,7 +1563,8 @@ html.entered [data-hero] { opacity: 1; transform: none; }
 }
 
 
-/* ---------- CITY FOLD · paneles de fondo por sección ---------- */
+/* ---------- 16. CITY FOLD · paneles de fondo por sección ---------- */
+
 .level {
   isolation: isolate;
   overflow: clip;
@@ -1710,15 +1600,7 @@ html.entered [data-hero] { opacity: 1; transform: none; }
     rgba(5,3,10,.15)
   );
 }
-.dream { opacity: .14; }
 
-@media (max-width: 900px) {
-  .city-fold { opacity: 0.48; }
-}
-@media (max-width: 600px) {
-  .city-fold { opacity: 0.48; }
-  .city-fold img { object-position: center; }
-}
 @media (prefers-reduced-motion: reduce) {
   .city-fold {
     clip-path: none !important;
@@ -1726,213 +1608,85 @@ html.entered [data-hero] { opacity: 1; transform: none; }
   }
   .city-fold img { transform: none !important; }
 }
-.level::before {
-  opacity: var(--section-bg-opacity, 0.48);
-}
 
-@media (max-width: 768px) {
-  .level::before {
-    opacity: var(--section-bg-opacity-mobile, 0.48);
-  }
-}
-
-.level::before {
-  opacity: var(--section-bg-opacity, .20);
-}
-
-@media (max-width: 768px) {
-  .level::before {
-    opacity: var(--section-bg-opacity-mobile, .14);
-  }
-}
-
-
-/* Imágenes de contenido: mantenerlas nítidas y visibles */
-.level img:not(.city-fold img) {
-  opacity: 0.48;
-  filter: none;
-}
-
-/* ================================
-   SOCIAL CONTACT ICONS
-================================ */
+/* ---------- 17. ICONOS DE CONTACTO ---------- */
 
 .contact-social {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-
-    width: 100%;
-    margin-top: 45px;
-    margin-bottom: 55px;
-
-    position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  margin-top: 45px;
+  margin-bottom: 55px;
+  position: relative;
 }
-
-/* ICONOS */
 
 .social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 60px;
-    height: 60px;
-
-    color: rgba(255, 255, 255, 0.85);
-
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 50%;
-
-    text-decoration: none;
-
-    transition:
-        transform 0.35s ease,
-        color 0.35s ease,
-        background 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  text-decoration: none;
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
-
-/* TAMAÑO SVG */
 
 .social-icon svg {
-    width: 27px;
-    height: 27px;
-
-    display: block;
-
-    transition: transform 0.35s ease;
+  display: block;
+  width: 27px;
+  height: 27px;
+  transition: transform 0.35s ease;
 }
-
-/* EFECTO GENERAL */
 
 .social-icon:hover {
-    transform: translateY(-6px) scale(1.08);
-    background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-6px) scale(1.08);
+  background: rgba(255, 255, 255, 0.07);
 }
-
-.social-icon:hover svg {
-    transform: scale(1.08);
-}
-
-/* GITHUB */
+.social-icon:hover svg { transform: scale(1.08); }
 
 .social-icon.github:hover {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
 }
-
-/* LINKEDIN */
-
 .social-icon.linkedin:hover {
-    color: #0A66C2;
-    border-color: rgba(10, 102, 194, 0.55);
-    box-shadow: 0 0 22px rgba(10, 102, 194, 0.18);
+  color: #0A66C2;
+  border-color: rgba(10, 102, 194, 0.55);
+  box-shadow: 0 0 22px rgba(10, 102, 194, 0.18);
 }
-
-/* WHATSAPP */
-
 .social-icon.whatsapp:hover {
-    color: #25D366;
-    border-color: rgba(37, 211, 102, 0.5);
-    box-shadow: 0 0 22px rgba(37, 211, 102, 0.18);
+  color: #25D366;
+  border-color: rgba(37, 211, 102, 0.5);
+  box-shadow: 0 0 22px rgba(37, 211, 102, 0.18);
 }
-
-/* ================================
-   RESPONSIVE
-================================ */
-
-@media (max-width: 600px) {
-
-    .contact-social {
-        gap: 25px;
-        margin-top: 40px;
-        margin-bottom: 50px;
-    }
-
-    .social-icon {
-        width: 56px;
-        height: 56px;
-    }
-
-    .social-icon svg {
-        width: 25px;
-        height: 25px;
-    }
-}
-
-/* ICONO CV Y EMAIL */
-
-.cv-icon,
-.email-icon {
-    cursor: pointer;
-    font-family: inherit;
-}
-
-/* Mantener consistencia en todos los iconos */
-
-.social-icon {
-    width: 60px;
-    height: 60px;
-    flex-shrink: 0;
-}
-
-.social-icon svg {
-    width: 27px;
-    height: 27px;
-}
-
-/* Efecto CV */
-
 .cv-icon:hover {
-    color: #c9a7ff;
-    border-color: rgba(201, 167, 255, 0.6);
-    box-shadow: 0 0 22px rgba(201, 167, 255, 0.18);
+  color: #c9a7ff;
+  border-color: rgba(201, 167, 255, 0.6);
+  box-shadow: 0 0 22px rgba(201, 167, 255, 0.18);
 }
-
-/* Efecto EMAIL */
-
 .email-icon:hover {
-    color: #e5c6ff;
-    border-color: rgba(229, 198, 255, 0.6);
-    box-shadow: 0 0 22px rgba(229, 198, 255, 0.15);
+  color: #e5c6ff;
+  border-color: rgba(229, 198, 255, 0.6);
+  box-shadow: 0 0 22px rgba(229, 198, 255, 0.15);
 }
-
-/* MÓVIL */
 
 @media (max-width: 600px) {
-    .social-icon {
-        width: 48px;
-        height: 48px;
-    }
-
-    .social-icon svg {
-        width: 23px;
-        height: 23px;
-    }
-
-    .contact-social {
-        gap: 18px;
-    }
-}
-
-.dream img {
-    transform: translateX(-150px) !important;
-}
-
-.link-origen {
-    color: inherit;
-    font-style: italic;
-    text-decoration: none;
-    cursor: pointer;
-    transition: color .3s ease, text-shadow .3s ease;
-}
-
-.link-origen:hover {
-    color: var(--lilac);
-    text-shadow: 0 0 12px rgba(183, 148, 246, .35);
+  .contact-social {
+    gap: 18px;
+    margin-top: 40px;
+    margin-bottom: 50px;
+  }
+  .social-icon { width: 48px; height: 48px; }
+  .social-icon svg { width: 23px; height: 23px; }
 }
